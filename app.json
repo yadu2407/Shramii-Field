@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Shramii Field",
+    "slug": "shramii-field",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+
+    "newArchEnabled": true,
+    "jsEngine": "hermes",
+
+    "android": {
+      "package": "com.shramii.field",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "USE_BIOMETRIC",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#102A43"
+      }
+    },
+
+    "plugins": [
+      "expo-secure-store",
+      "expo-location",
+      "expo-image-picker",
+      "expo-camera",
+      "expo-local-authentication"
+    ],
+
+    "extra": {
+      "apiUrl": "http://192.168.1.7:3000"
+    }
+  }
+}

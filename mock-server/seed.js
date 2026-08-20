@@ -1,0 +1,3 @@
+const sites = Array.from({ length: 300 }, (_, i) => ({ id: `site-${i + 1}`, name: `Site ${String(i + 1).padStart(3, '0')}`, latitude: 31.62 + (i % 20) * 0.002, longitude: 74.87 + (i % 15) * 0.002, radiusMeters: 150 }));
+const roster = Array.from({ length: 2000 }, (_, i) => { const site = sites[i % sites.length]; const day = new Date(); day.setDate(day.getDate() + (i % 8)); return { id: `roster-${i + 1}`, date: day.toISOString().slice(0, 10), site, shiftStart: i % 2 ? '18:00' : '06:00', shiftEnd: i % 2 ? '06:00' : '18:00', supervisor: `Supervisor ${(i % 25) + 1}` }; });
+module.exports = { sites, roster };

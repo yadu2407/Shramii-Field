@@ -1,0 +1,6 @@
+import React, { useState } from 'react';
+import { Button, StyleSheet, Text, View } from 'react-native';
+import { CameraView, useCameraPermissions } from 'expo-camera';
+import { queueCheckpoint } from '../domain/checkpointService';
+export function CheckpointScreen() { const [permission, requestPermission] = useCameraPermissions(); const [scanned, setScanned] = useState(false); if (!permission?.granted) return <View style={styles.center}><Text>Camera permission is required.</Text><Button title="Allow camera" onPress={() => void requestPermission()} /></View>; return <View style={styles.root}><CameraView style={styles.camera} barcodeScannerSettings={{ barcodeTypes: ['qr'] }} onBarcodeScanned={scanned ? undefined : ({ data }) => { setScanned(true); const ok = queueCheckpoint(data); if (!ok) return; }} /><View style={styles.overlay}><Text style={styles.text}>{scanned ? 'Checkpoint queued offline.' : 'Scan cached patrol QR'}</Text>{scanned && <Button title="Scan again" onPress={() => setScanned(false)} />}</View></View>; }
+const styles = StyleSheet.create({ root: { flex: 1 }, camera: { flex: 1 }, center: { flex: 1, justifyContent: 'center', padding: 24 }, overlay: { position: 'absolute', bottom: 40, left: 20, right: 20, padding: 16, backgroundColor: 'rgba(255,255,255,.9)', gap: 10 }, text: { fontWeight: '700' } });
